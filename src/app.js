@@ -68,7 +68,7 @@ document.addEventListener('alpine:init', () => {
   });
 });
 
-// form Validation
+// form validation
 const checkoutButton = document.querySelector('.checkout-button');
 checkoutButton.disabled = true;
 
@@ -76,58 +76,49 @@ const form = document.querySelector('#checkoutForm');
 
 form.addEventListener('keyup', function() {
   for(let i = 0; i < form.elements.length; i++) {
-    if(form.elements[i].value.length !== 0) {
+    if(form.elements[i].value.length !=0) {
       checkoutButton.classList.remove('disabled');
       checkoutButton.classList.add('disabled');
     } else {
       return false;
     }
-    }
-    checkoutButton.disabled = false;
-    checkoutButton.classList.remove('disabled');
+  }
+  checkoutButton.disabled = false;
+  checkoutButton.classList.remove('disabled')
 });
 
-// kirim data ketika tombol checkout diklik
-checkoutButton.addEventListener('click', async function (e) {
+// kirim data ketika tombol checkout di klik
+checkoutButton.addEventListener('click', function (e) {
   e.preventDefault();
   const formData = new FormData(form);
   const data = new URLSearchParams(formData);
   const objData = Object.fromEntries(data);
-  // const messeage = formatMesseage(objData);
-  // window.open("http://wa.me/6285520750192?text=" + encodeURIComponent(messeage),
-
-  // Minta transaction token menggunakan ajax / fetch
-  try {
-    const response = await fetch('php/placeOrder.php', {
-      method: 'POST',
-      body: data,
-    })
-    const token = await response.text();
-    // console.log(token);
-    window.snap.pay(token.trim());
-  } catch(err) {
-    console.log(err.Messeage)
-  }
+  const message = formatMessage(objData);
+  window.open('http://wa.me/6285520750192?text=' + encodeURIComponent(message));
 });
 
-// Format pesan whatshap
-const formatMesseage = (obj) => {
+// Format pesan WhatsApp
+const formatMessage = (obj) => {
   const items = JSON.parse(obj.items)
-    .map((item) => `- ${item.name}: ${item.quantity} x ${rupiah(item.price)} = ${rupiah(item.total)}`)
+    .map(
+      (item) =>
+        `- ${item.name} (${item.quantity} x ${rupiah(item.price)}) = ${rupiah(item.total)}`,
+    )
     .join('\n');
 
   return `Data Customer
-Nama: ${obj.name}
-Email: ${obj.email}
-Phone: ${obj.phone}
+- Nama: ${obj.name}
+- Email: ${obj.email}
+- No. HP: ${obj.phone}
 
 Data Pesanan
 ${items}
-
-Total: ${rupiah(obj.total)}
+Total: ${rupiah(Number(obj.total))}
 
 Terima kasih.`;
 };
+
+
 
 // Konversi ke rupiah
   function rupiah(value) {
