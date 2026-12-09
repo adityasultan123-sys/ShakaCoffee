@@ -1,9 +1,16 @@
 // Toggle class active untuk hamburger menu
 const navbarNav = document.querySelector(".navbar-nav");
 // Ketika hamburger menu di klik
-document.querySelector("#hamburger-menu").onclick = () => {
+document.querySelector("#hamburger-menu").onclick = (e) => {
+  e.preventDefault();
   navbarNav.classList.toggle("active");
 };
+
+navbarNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navbarNav.classList.remove("active");
+  });
+});
 
 // Toggle class active untuk search form
 const searchForm = document.querySelector(".search-form");
