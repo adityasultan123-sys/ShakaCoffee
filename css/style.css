@@ -277,8 +277,6 @@ body {
   /* max-width: 60rem; */
   width: 100%;
   text-align: center;
-  position: fixed;
-  top: 150px;
 }
 
 .hero .content h1 {
