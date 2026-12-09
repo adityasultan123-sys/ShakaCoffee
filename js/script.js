@@ -15,6 +15,30 @@ document.querySelector("#search-button").onclick = (e) => {
   e.preventDefault();
 };
 
+const filterSearchResults = () => {
+  const query = searchBox.value.trim().toLocaleLowerCase();
+
+  document.querySelectorAll(".menu-card, .product-card").forEach((card) => {
+    card.hidden = !card.textContent.toLocaleLowerCase().includes(query);
+  });
+};
+
+searchBox.addEventListener("input", filterSearchResults);
+searchBox.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || !searchBox.value.trim()) return;
+
+  e.preventDefault();
+  const firstResult = document.querySelector(
+    ".menu-card:not([hidden]), .product-card:not([hidden])",
+  );
+
+  if (firstResult) {
+    firstResult.scrollIntoView({ behavior: "smooth", block: "center" });
+    searchForm.classList.remove("active");
+    searchBox.blur();
+  }
+});
+
 // Toggle class acitve untuk shopping cart
 const shoppingCart = document.querySelector(".shopping-cart");
 document.querySelector("#shopping-cart-button").onclick = (e) => {
