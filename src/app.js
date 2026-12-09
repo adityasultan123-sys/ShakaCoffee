@@ -115,10 +115,10 @@ Data Pesanan
 ${items}
 Total: ${rupiah(Number(obj.total))}
 
-Pembayaran (CONTOH - JANGAN DITRANSFER)
-- Bank: [Nama bank] | Rekening: [Nomor rekening] | A.n. ShakaCoffee
-- DANA: [Nomor DANA] | A.n. ShakaCoffee
-- QRIS/Barcode: belum tersedia (contoh)
+Pembayaran (DEMO - JANGAN TRANSFER)
+- Bank: [BCA] | Rekening: [PALSU - 7771231234] | A.n. ShakaCoffee
+- DANA: [PALSU - 08326563232] | A.n. ShakaCoffee
+- QR demo tersedia di halaman checkout; saat dipindai hanya menampilkan teks "DEMO ONLY - NOT A PAYMENT" dan bukan QR pembayaran.
 
 Terima kasih.`;
 };
