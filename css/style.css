@@ -112,11 +112,12 @@ body {
   padding: 1rem;
 }
 
-.navbar .search-form label {
+.navbar .search-form button {
   cursor: pointer;
   font-size: 2rem;
   margin-right: 1.5rem;
   color: var(--bg);
+  background: transparent;
 }
 
 /* Shopping cart */
