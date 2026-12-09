@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,300;0,400;0,700;1,700&display=swap" rel="stylesheet">
   <!-- feather icons -->
-   <script src="https://unpkg.com/feather-icons"></script>
+   <script defer src="https://unpkg.com/feather-icons"></script>
 
   <!-- My styles -->
   <link rel="stylesheet" href="css/style.css">
@@ -59,7 +59,7 @@
     <div class="shopping-cart">
       <template x-for="(item, index) in $store.cart.items" x-key="index">
       <div class="cart-item">
-        <img :src="`img/products/${item.img}`" :alt="item.name">
+        <img :src="`img/products/${item.img}`" :alt="item.name" loading="lazy" decoding="async">
         <div class="item-detail">
           <h3 x-text="item.name"></h3>
           <div class="item-price">
@@ -120,7 +120,7 @@
 
   <div class="row">
     <div class="about-img">
-      <img src="img/Tentang-kami.jpeg" alt="Tentang kami">
+      <img src="img/Tentang-kami.jpeg" alt="Tentang kami" loading="lazy" decoding="async">
     </div>
     <div class="content">
       <h3>Kenapah memilih kopi kami?</h3>
@@ -139,37 +139,37 @@
   <div class="row">
     <div class="menu-card">
       <img src="img/menu/1.jpg"
-       alt="Espresso" class="menu-card-img">
+       alt="Espresso" class="menu-card-img" loading="lazy" decoding="async">
        <h3 class="menu-card-title">- Espresso -</h3>
        <p class="menu-card-price">IDR 15K</p>
     </div>
     <div class="menu-card">
       <img src="img/menu/2.jpg"
-       alt="Espreso" class="menu-card-img">
+       alt="Espreso" class="menu-card-img" loading="lazy" decoding="async">
        <h3 class="menu-card-title">- Long Black -</h3>
        <p class="menu-card-price">IDR 20K</p>
     </div>
     <div class="menu-card">
       <img src="img/menu/3.jpg"
-       alt="Espreso" class="menu-card-img">
+       alt="Espreso" class="menu-card-img" loading="lazy" decoding="async">
        <h3 class="menu-card-title">- Americano -</h3>
        <p class="menu-card-price">IDR 25K</p>
     </div>
     <div class="menu-card">
       <img src="img/menu/4.jpg"
-       alt="Espreso" class="menu-card-img">
+       alt="Espreso" class="menu-card-img" loading="lazy" decoding="async">
        <h3 class="menu-card-title">- Latte -</h3>
        <p class="menu-card-price">IDR 30K</p>
     </div>
     <div class="menu-card">
       <img src="img/menu/5.jpg"
-       alt="Espreso" class="menu-card-img">
+       alt="Espreso" class="menu-card-img" loading="lazy" decoding="async">
        <h3 class="menu-card-title">- Cappuccino -</h3>
        <p class="menu-card-price">IDR 35K</p>
     </div>
     <div class="menu-card">
       <img src="img/menu/6.jpg"
-       alt="Espreso" class="menu-card-img">
+       alt="Espreso" class="menu-card-img" loading="lazy" decoding="async">
        <h3 class="menu-card-title">- Kopi Tubruk -</h3>
        <p class="menu-card-price">IDR 40K</p>
     </div>
@@ -205,7 +205,7 @@
           </a>
         </div>
         <div class="product-image">
-          <img :src="`img/products/${item.img}`" :alt="item.name">
+          <img :src="`img/products/${item.img}`" :alt="item.name" loading="lazy" decoding="async">
         </div>
         <div class="product-content">
           <h3 x-text="item.name"></h3>
@@ -314,7 +314,7 @@
 
 <!-- feather icons -->
   <script>
-      feather.replace();
+      document.addEventListener("DOMContentLoaded", () => feather.replace());
     </script>
 
   <!-- My Javascript -->

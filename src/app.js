@@ -115,6 +115,11 @@ Data Pesanan
 ${items}
 Total: ${rupiah(Number(obj.total))}
 
+Pembayaran (CONTOH - JANGAN DITRANSFER)
+- Bank: [Nama bank] | Rekening: [Nomor rekening] | A.n. ShakaCoffee
+- DANA: [Nomor DANA] | A.n. ShakaCoffee
+- QRIS/Barcode: belum tersedia (contoh)
+
 Terima kasih.`;
 };
 

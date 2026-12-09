@@ -67,7 +67,7 @@ const submitSearch = () => {
   if (sectionLink) {
     sectionLink.click();
   } else if (firstResult) {
-    firstResult.scrollIntoView({ behavior: "smooth", block: "center" });
+    firstResult.scrollIntoView({ behavior: "auto", block: "center" });
   } else {
     return;
   }
